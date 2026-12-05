@@ -1,0 +1,117 @@
+# Learnify Solutions Enterprise Search Engine Directives
+# https://www.learnify-solutions.com
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin-secure-portal
+Disallow: /admin-secure-portal/
+
+# Specific Search Engine Optimization
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /hero.webp
+Allow: /hero-mobile.webp
+Allow: /logo.webp
+Allow: /icon-512.png
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+# AI Answer Engines & Generative Search Crawlers (AEO / GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin-secure-portal
+
+# Host Definition
+Host: https://www.learnify-solutions.com
+
+# AI Discovery Files
+# llms.txt: https://www.learnify-solutions.com/llms.txt
+# llms-full.txt: https://www.learnify-solutions.com/llms-full.txt
+# ai-catalog: https://www.learnify-solutions.com/ai-catalog.json
+
+# XML Sitemaps
+Sitemap: https://www.learnify-solutions.com/sitemap.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-prep.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-uk.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-eu.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-de.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-nl.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-ae.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-sa.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-za.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-ao.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-ng.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-sg.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-in.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-us.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-tz.xml
+Sitemap: https://www.learnify-solutions.com/sitemap-eg.xml
