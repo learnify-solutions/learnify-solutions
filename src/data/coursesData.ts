@@ -89,7 +89,7 @@ export const sampleCourses: Course[] = [
   },
   {
     "id": "course-comptia-network-plus",
-    "title": "CompTIA Network+ (N10-008 / N10-009)",
+    "title": "CompTIA Network+ (N10-009)",
     "domain": "IT Support & Operations",
     "certificationVendor": "CompTIA",
     "skillLevel": "Intermediate",
@@ -167,7 +167,7 @@ export const sampleCourses: Course[] = [
         ]
       }
     ],
-    "examCode": "N10-008 / N10-009"
+    "examCode": "N10-009"
   },
   {
     "id": "course-comptia-security-plus",
@@ -333,7 +333,7 @@ export const sampleCourses: Course[] = [
         ]
       }
     ],
-    "examCode": "CV0-003 / CV0-004"
+    "examCode": "CV0-004"
   },
   {
     "id": "course-comptia-cloud-essentials",
@@ -478,7 +478,7 @@ export const sampleCourses: Course[] = [
   },
   {
     "id": "course-comptia-pentest-plus",
-    "title": "CompTIA PenTest+ (PT0-002)",
+    "title": "CompTIA PenTest+ (PT0-003)",
     "domain": "Cybersecurity",
     "certificationVendor": "CompTIA",
     "skillLevel": "Advanced",
@@ -497,7 +497,7 @@ export const sampleCourses: Course[] = [
       "Module 4: Network Attacks, Active Directory Privilege Escalation & Lateral Movement",
       "Module 5: Post-Exploitation, Report Writing, Remediation Guidance & Mock Exam"
     ],
-    "overview": "CompTIA PenTest+ (PT0-002) is designed for cybersecurity professionals tasked with penetration testing and vulnerability management. It assesses vulnerability scanning, planning, reconnaissance, weaponization, exploitation, and comprehensive post-exploitation reporting.\n\nIdeal for penetration testers, security consultants, vulnerability analysts, and ethical hackers.",
+    "overview": "CompTIA PenTest+ (PT0-003) is designed for cybersecurity professionals tasked with penetration testing and vulnerability management. It assesses vulnerability scanning, planning, reconnaissance, weaponization, exploitation, and comprehensive post-exploitation reporting.\n\nIdeal for penetration testers, security consultants, vulnerability analysts, and ethical hackers.",
     "learningObjectives": [
       "Plan and scope formal penetration testing engagements following ethical and legal guidelines",
       "Conduct passive and active information gathering using OSINT, Nmap, and vulnerability scanners",
@@ -551,7 +551,7 @@ export const sampleCourses: Course[] = [
         ]
       }
     ],
-    "examCode": "PT0-002"
+    "examCode": "PT0-003"
   },
   {
     "id": "course-comptia-linux-plus",

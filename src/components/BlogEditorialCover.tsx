@@ -233,11 +233,11 @@ function getEditorialCoverSpec(
     };
   }
 
-  if (s.includes('pentest') || s.includes('pt0-002')) {
+  if (s.includes('pentest') || s.includes('pt0-003') || s.includes('pt0-002')) {
     return {
       trackEyebrow: 'Offensive Security',
-      coverHeadline: 'PenTest+ PT0-002 Lab Guide',
-      examCodes: ['PT0-002', 'Red Team'],
+      coverHeadline: 'PenTest+ PT0-003 Lab Guide',
+      examCodes: ['PT0-003', 'Red Team'],
       subCaption: 'Scoping · Recon · Exploitation',
       footerMeta: 'Hands-On Validation',
       motif: 'security_shield',
