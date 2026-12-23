@@ -8,7 +8,7 @@ export const sampleCourses: Course[] = [
   // ===================== 2. COMPTIA, MICROSOFT, AWS & CLOUD NATIVE TRACKS =====================
   {
     "id": "course-comptia-a-plus",
-    "title": "CompTIA A+ (Core 1: 220-1101 & Core 2: 220-1102)",
+    "title": "CompTIA A+ V15 (Core 1: 220-1201 & Core 2: 220-1202)",
     "domain": "IT Support & Operations",
     "certificationVendor": "CompTIA",
     "skillLevel": "Beginner",
@@ -19,7 +19,7 @@ export const sampleCourses: Course[] = [
     "enrolled": 5410,
     "imageUrl": "/images/pc_hardware_workbench_1788294359055.webp",
     "imageAlt": "CompTIA A+ hardware, workstation and troubleshooting workbench",
-    "summary": "The industry baseline credential for IT careers, covering CompTIA A+ Core 1 & Core 2 (220-1201 / 220-1202 V15 & 220-1101 / 220-1102), validating hardware, mobile devices, networking, OS, security, and troubleshooting.",
+    "summary": "The industry baseline credential for IT careers, covering active CompTIA A+ V15 Core 1 & Core 2 (220-1201 & 220-1202; replaces retired V14 220-1101/1102), validating hardware, mobile devices, networking, OS, security, and troubleshooting.",
     "curriculum": [
       "Module 1: PC Hardware Architecture, Motherboards, RAM, Storage & Power Supplies",
       "Module 2: Network Topologies, TCP/UDP Ports, Wi-Fi Protocols & Cable Testing",
@@ -27,7 +27,7 @@ export const sampleCourses: Course[] = [
       "Module 4: Windows, macOS & Linux OS Installation, Command Line & Registry Tuning",
       "Module 5: Malware Remediation, Data Security Best Practices & Customer Support"
     ],
-    "overview": "CompTIA A+ is the industry standard for launching IT support and infrastructure careers. This comprehensive course prepares candidates for both Core 1 (220-1201 V15 / 220-1101: Hardware, Mobile Devices, Networking, Virtualization) and Core 2 (220-1202 V15 / 220-1102: Operating Systems, Security, Software Troubleshooting, Operational Procedures).\n\nIdeal for entry-level IT technicians, field service specialists, help desk technicians, and desktop support analysts.",
+    "overview": "CompTIA A+ is the industry standard for launching IT support and infrastructure careers. This comprehensive course prepares candidates for the active V15 Core 1 (220-1201: Hardware, Mobile Devices, Networking, Virtualization) and Core 2 (220-1202: Operating Systems, Security, Software Troubleshooting, Operational Procedures) exams (replacing the retired V14 220-1101 / 220-1102 series).\n\nIdeal for entry-level IT technicians, field service specialists, help desk technicians, and desktop support analysts.",
     "learningObjectives": [
       "Assemble, configure, and troubleshoot personal computer components, storage, and peripheral hardware",
       "Configure and maintain client operating systems including Windows 10/11, macOS, Linux, and ChromeOS",
@@ -85,7 +85,7 @@ export const sampleCourses: Course[] = [
         ]
       }
     ],
-    "examCode": "220-1101 & 220-1102"
+    "examCode": "220-1201 & 220-1202 (V15)"
   },
   {
     "id": "course-comptia-network-plus",

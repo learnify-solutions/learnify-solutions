@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy, Component } from 'react';
 import { X } from 'lucide-react';
 import { initialCmsData } from './data/defaultCmsData';
 import type {
@@ -97,84 +97,169 @@ import { useSEO } from './lib/useSEO';
 import { buildCourseSeoMeta } from './utils/courseSeo';
 import { HOME_AEO_FAQS, CORPORATE_AEO_FAQS } from './data/homeAeoData';
 import { TopBanner } from './components/TopBanner';
+import { ChristmasTopDecor } from './components/ChristmasTopDecor';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { StatsBar } from './components/StatsBar';
 import { Footer } from './components/Footer';
 import { LoadingFallback } from './components/LoadingFallback';
 
-// Code Splitting / Lazy Loading for optimum bundle size and performance
-const HomeBelowFold = lazy(() =>
+// Real retryable lazy loader + one-shot stale-chunk reload guard (prevents blank white screens after deploys)
+function lazyRetry<T extends React.ComponentType<any>>(
+  importFn: () => Promise<{ default: T }>,
+  retries = 3,
+  interval = 600
+): React.LazyExoticComponent<T> {
+  const attemptLoad = async (remaining: number): Promise<{ default: T }> => {
+    try {
+      const mod = await importFn();
+      if (typeof window !== 'undefined') {
+        try {
+          window.sessionStorage.removeItem('learnify_chunk_reload_once');
+        } catch {
+          // ignore storage errors
+        }
+      }
+      return mod;
+    } catch (error) {
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, interval));
+        return attemptLoad(remaining - 1);
+      }
+      // One-shot auto-reload if a stale hashed JS chunk failed after a fresh deploy
+      if (typeof window !== 'undefined') {
+        const msg = error instanceof Error ? error.message : String(error);
+        const isChunkError =
+          /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk|ChunkLoadError|text\/html/i.test(
+            msg
+          );
+        if (isChunkError) {
+          try {
+            const alreadyReloaded = window.sessionStorage.getItem('learnify_chunk_reload_once') === '1';
+            if (!alreadyReloaded) {
+              window.sessionStorage.setItem('learnify_chunk_reload_once', '1');
+              window.location.reload();
+              return new Promise(() => {});
+            }
+          } catch {
+            // fall through to ErrorBoundary
+          }
+        }
+      }
+      throw error;
+    }
+  };
+
+  return lazy(() => attemptLoad(retries));
+}
+
+class ErrorBoundary extends Component<any, any> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    console.error('App view error caught by boundary:', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="w-full bg-[#f8fafc] min-h-[60vh] flex items-center justify-center px-4 py-20">
+          <div className="bg-white border border-slate-200 rounded-2xl p-8 max-w-md text-center space-y-4 shadow-xl">
+            <h2 className="text-xl font-bold text-[#152e4d]">Page Loading Notice</h2>
+            <p className="text-sm text-slate-600">
+              We updated our training modules with the latest 2026 curriculum. Please click below to refresh the view.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-6 py-3 rounded-xl bg-[#ea6d24] text-white text-sm font-bold cursor-pointer hover:bg-[#d55e1b] transition-colors shadow-md"
+            >
+              Refresh Page &amp; Continue
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return (this as any).props.children;
+  }
+}
+
+// Code Splitting / Lazy Loading with automatic retry mechanism
+const HomeBelowFold = lazyRetry(() =>
   import('./components/HomeBelowFold').then((m) => ({ default: m.HomeBelowFold }))
 );
-const BlogsHubView = lazy(() =>
+const BlogsHubView = lazyRetry(() =>
   import('./components/BlogsHubView').then((m) => ({ default: m.BlogsHubView }))
 );
-const BlogDetailView = lazy(() =>
+const BlogDetailView = lazyRetry(() =>
   import('./components/BlogDetailView').then((m) => ({ default: m.BlogDetailView }))
 );
-const AboutView = lazy(() =>
+const AboutView = lazyRetry(() =>
   import('./components/AboutView').then((m) => ({ default: m.AboutView }))
 );
-const CoursesView = lazy(() =>
+const CoursesView = lazyRetry(() =>
   import('./components/CoursesView').then((m) => ({ default: m.CoursesView }))
 );
-const CourseDetailView = lazy(() =>
+const CourseDetailView = lazyRetry(() =>
   import('./components/CourseDetailView').then((m) => ({
     default: m.CourseDetailView,
   }))
 );
-const CorporateTrainingView = lazy(() =>
+const CorporateTrainingView = lazyRetry(() =>
   import('./components/CorporateTrainingView').then((m) => ({
     default: m.CorporateTrainingView,
   }))
 );
-const CiscoTrainingView = lazy(() =>
+const CiscoTrainingView = lazyRetry(() =>
   import('./components/CiscoTrainingView').then((m) => ({
     default: m.CiscoTrainingView,
   }))
 );
-const VendorTrainingView = lazy(() =>
+const VendorTrainingView = lazyRetry(() =>
   import('./components/VendorTrainingView').then((m) => ({
     default: m.VendorTrainingView,
   }))
 );
 
-const PrivacyPolicyView = lazy(() =>
+const PrivacyPolicyView = lazyRetry(() =>
   import('./components/PrivacyPolicyView').then((m) => ({
     default: m.PrivacyPolicyView,
   }))
 );
-const ContactView = lazy(() =>
+const ContactView = lazyRetry(() =>
   import('./components/ContactView').then((m) => ({ default: m.ContactView }))
 );
-const CountryHubView = lazy(() =>
+const CountryHubView = lazyRetry(() =>
   import('./components/CountryHubView').then((m) => ({ default: m.CountryHubView }))
 );
-const RegionalCourseView = lazy(() =>
+const RegionalCourseView = lazyRetry(() =>
   import('./components/RegionalCourseView').then((m) => ({ default: m.RegionalCourseView }))
 );
-const ExamPrepHubView = lazy(() =>
+const ExamPrepHubView = lazyRetry(() =>
   import('./components/ExamPrepHubView').then((m) => ({ default: m.ExamPrepHubView }))
 );
-const ExamPrepDetailView = lazy(() =>
+const ExamPrepDetailView = lazyRetry(() =>
   import('./components/ExamPrepDetailView').then((m) => ({ default: m.ExamPrepDetailView }))
 );
-const AdvisorModal = lazy(() =>
+const AdvisorModal = lazyRetry(() =>
   import('./components/AdvisorModal').then((m) => ({ default: m.AdvisorModal }))
 );
-const CoursesModal = lazy(() =>
+const CoursesModal = lazyRetry(() =>
   import('./components/CoursesModal').then((m) => ({ default: m.CoursesModal }))
 );
-const SearchModal = lazy(() =>
+const SearchModal = lazyRetry(() =>
   import('./components/SearchModal').then((m) => ({ default: m.SearchModal }))
 );
-const BackendCmsDrawer = lazy(() =>
+const BackendCmsDrawer = lazyRetry(() =>
   import('./components/BackendCmsDrawer').then((m) => ({
     default: m.BackendCmsDrawer,
   }))
 );
-const AdminLoginModal = lazy(() =>
+const AdminLoginModal = lazyRetry(() =>
   import('./components/AdminLoginModal').then((m) => ({
     default: m.AdminLoginModal,
   }))
@@ -869,8 +954,8 @@ export default function App() {
             ? 'Browse 50+ live courses in Microsoft Azure, Power BI PL-300, Cisco CCNA/CCNP, CompTIA Security+ SY0-701, AWS SAA-C03 & Kubernetes CKA. Request quote.'
             : 'Browse 50+ live IT certification courses in CompTIA SY0-701, Azure AZ-104, Power BI PL-300, Copilot Studio, AWS SAA-C03 & CKA. Get syllabus & quote.',
           keywords: isCiscoAuthorized
-            ? 'IT courses catalog, CompTIA Security+ SY0-701, CompTIA A+ 220-1201 220-1101, CompTIA ITF+ FC0-U61, CompTIA Network+ N10-009, Microsoft Azure AZ-104 AZ-900 AZ-305 AI-102, DP-900, PL-900, PL-300, SC-900, MS-4018 Copilot Studio, Cisco CCNA 200-301, AWS SAA-C03, Kubernetes CKA, UK Europe UAE South Africa IT training'
-            : 'IT courses catalog, CompTIA Security+ SY0-701, CompTIA A+ 220-1201 220-1101, CompTIA ITF+ FC0-U61, CompTIA Network+ N10-009, Microsoft Azure AZ-104 AZ-900 AZ-305 AI-102, DP-900, PL-900, PL-300, SC-900, MS-4018 Copilot Studio, AWS SAA-C03, Kubernetes CKA, UK Europe UAE South Africa IT training',
+            ? 'IT courses catalog, CompTIA Security+ SY0-701, CompTIA A+ 220-1201 220-1202, CompTIA ITF+ FC0-U61, CompTIA Network+ N10-009, Microsoft Azure AZ-104 AZ-900 AZ-305 AI-102, DP-900, PL-900, PL-300, SC-900, MS-4018 Copilot Studio, Cisco CCNA 200-301, AWS SAA-C03, Kubernetes CKA, UK Europe UAE South Africa IT training'
+            : 'IT courses catalog, CompTIA Security+ SY0-701, CompTIA A+ 220-1201 220-1202, CompTIA ITF+ FC0-U61, CompTIA Network+ N10-009, Microsoft Azure AZ-104 AZ-900 AZ-305 AI-102, DP-900, PL-900, PL-300, SC-900, MS-4018 Copilot Studio, AWS SAA-C03, Kubernetes CKA, UK Europe UAE South Africa IT training',
           canonicalUrl: 'https://www.learnify-solutions.com/courses',
           ogUrl: 'https://www.learnify-solutions.com/courses',
           hreflangAlternates: regionalSeoMod ? regionalSeoMod.getHubHreflangAlternates() : undefined,
@@ -2356,6 +2441,7 @@ export default function App() {
           email={cmsData.topBanner.email}
           enabled={cmsData.topBanner.enabled}
           onAction={() => handleOpenAdvisorModal('advisor')}
+          onOfferAction={(offerLabel) => handleOpenAdvisorModal('advisor', offerLabel)}
         />
 
         {/* 2. Main Navigation Bar */}
@@ -2373,7 +2459,9 @@ export default function App() {
         />
       </div>
 
-      <main className="flex-1">
+      <main className="relative flex-1">
+        <ChristmasTopDecor />
+        <ErrorBoundary key={activePage}>
         {activePage === 'home' ? (
           <>
             {/* 3. Hero Section (Synchronous for zero CLS and fast LCP) */}
@@ -2716,6 +2804,7 @@ export default function App() {
             ) : null}
         </Suspense>
         )}
+        </ErrorBoundary>
       </main>
 
       {/* 12. Footer */}

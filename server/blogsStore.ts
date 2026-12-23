@@ -39,13 +39,13 @@ export const SEED_BLOGS: BlogPost[] = [
     title: 'Microsoft Azure AZ-104 vs AWS Solutions Architect (SAA-C03): 2026 Global Career & Certification Guide',
     excerpt:
       'A practical, instructor-led breakdown comparing Microsoft Azure AZ-104 and AWS SAA-C03 across exam blueprints, hands-on lab difficulty, 6-week study schedules, common mistakes, and global hiring demand.',
-    seoTitle: 'Azure AZ-104 vs AWS SAA-C03: 2026 Cost & Salary | Learnify',
+    seoTitle: 'AZ-104 vs AWS SAA-C03 (2026): Difficulty, Fees & Which First?',
     seoDescription:
-      'Compare Azure AZ-104 vs AWS Solutions Architect (SAA-C03) exam difficulty, 2026 salary uplift & live cloud labs. Try free mock tests & see batch dates.',
+      'Should you take Azure AZ-104 ($165) or AWS SAA-C03 ($150) first? Side-by-side 2026 comparison of exam difficulty, labs, salaries, hiring demand & 6-week roadmap.',
     seoKeywords:
       'Azure AZ-104 vs AWS SAA-C03, AZ-104 preparation plan, AWS SAA-C03 study roadmap, best cloud certification 2026, multi-cloud career path, Learnify Solutions',
     readTime: '9 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-17',
     citiesCovered: ['North America', 'United Kingdom', 'Europe', 'UAE & Middle East', 'South Africa', 'APAC'],
     intro:
@@ -188,18 +188,18 @@ export const SEED_BLOGS: BlogPost[] = [
     seoDescription:
       '2026 CompTIA certification order (ITF+, A+ 220-1201, Network+, Security+ SY0-701): exam fees, salaries, free mock tests & live bootcamp schedules.',
     seoKeywords:
-      'CompTIA certification roadmap 2026, CompTIA roadmap 2026, CompTIA A+ 220-1201 220-1202 vs 220-1101, CompTIA ITF+ FC0-U61, CompTIA A+ vs Network+ vs Security+, CompTIA Cloud+, PenTest+ study plan, Learnify Solutions',
+      'CompTIA certification roadmap 2026, CompTIA roadmap 2026, CompTIA A+ 220-1201 220-1202 V15, CompTIA ITF+ FC0-U61, CompTIA A+ vs Network+ vs Security+, CompTIA Cloud+ CV0-004, PenTest+ study plan, Learnify Solutions',
     readTime: '9 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-17',
     citiesCovered: ['Global Virtual', 'North America', 'United Kingdom', 'Europe', 'UAE & Middle East', 'South Africa', 'APAC'],
     intro:
       'Looking for the clearest CompTIA certification roadmap in 2026? Whether you are stepping into IT support for the first time or transitioning from helpdesk operations into cloud infrastructure and cybersecurity, CompTIA credentials remain the most recognized vendor-neutral certifications on global hiring shortlists. Below is the exact step-by-step CompTIA certification order, exam fee overview, and realistic study timeline we recommend to professionals across North America, the UK, Europe, the UAE, and South Africa.',
     keyTakeaways: [
-      'CompTIA ITF+ (FC0-U61) gives career changers a low-risk bridge into A+ (220-1201 / 220-1202 V15 & 220-1101 / 220-1102) for desktop support, helpdesk, and field technician roles.',
-      'CompTIA Network+ (N10-008 / N10-009) builds essential TCP/IP, subnetting, routing, and switching fluency before tackling cloud or security tracks.',
+      'CompTIA ITF+ (FC0-U61) gives career changers a low-risk bridge into active CompTIA A+ V15 (220-1201 / 220-1202; V14 220-1101/1102 is retired) for desktop support and helpdesk roles.',
+      'CompTIA Network+ (N10-009 active; N10-008 retired) builds essential TCP/IP, subnetting, routing, and switching fluency before tackling cloud or security tracks.',
       'CompTIA Security+ (SY0-701) is the global gold standard for cybersecurity baseline compliance, DoD 8140/8570 recognition, and SOC readiness.',
-      'Advanced CompTIA credentials like Cloud+ (CV0-004) and PenTest+ (PT0-002) position engineers for senior cloud administration and ethical hacking roles.',
+      'Advanced CompTIA credentials like Cloud+ (CV0-004 active; CV0-003 retired) and PenTest+ position engineers for senior cloud administration and ethical hacking roles.',
     ],
     sections: [
       {
@@ -715,17 +715,17 @@ export const SEED_BLOGS: BlogPost[] = [
     title: 'Where to Write CompTIA Exams in Gauteng, Johannesburg & South Africa (2026 Guide)',
     excerpt:
       'Authorized Pearson VUE testing centers across Sandton, Midrand, Johannesburg, Pretoria, Cape Town & Durban, plus OnVUE online rules, ZAR voucher costs, and prep guidance.',
-    seoTitle: 'CompTIA Exam Centers Gauteng & ZAR Fees (2026) | Learnify',
+    seoTitle: 'Where to Write CompTIA Exams in Gauteng (2026 Centers & ZAR)',
     seoDescription:
-      'Where to write CompTIA A+, Network+ & Security+ in Johannesburg, Sandton, Midrand & Pretoria: 2026 ZAR voucher tiers, OnVUE rules & live SAST cohorts.',
+      'Verified Pearson VUE centers in Johannesburg, Sandton, Midrand, Centurion & Pretoria for CompTIA A+ (V15), Network+ (N10-009) & Security+ (SY0-701), plus 2026 ZAR fees.',
     seoKeywords:
       'where to write CompTIA A+ in Gauteng, CompTIA A+ 220-1201 220-1202 Gauteng, CompTIA exam centres Johannesburg, Pearson VUE Gauteng Pretoria Sandton Midrand, CompTIA Security+ exam cost South Africa ZAR, OnVUE proctored exam South Africa',
     readTime: '8 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-17',
     citiesCovered: ['Johannesburg', 'Sandton', 'Midrand', 'Pretoria', 'Centurion', 'Cape Town', 'Durban'],
     intro:
-      'One of the first logistical hurdles South African IT learners face after finishing their study notes is figuring out where to write CompTIA A+ (220-1201 / 220-1202 V15 & 220-1101 / 220-1102), Network+ (N10-009), or Security+ (SY0-701) reliably—and how to avoid paying unnecessary foreign exchange bank markups. Every official CompTIA exam in South Africa is administered exclusively through Pearson VUE, either in person at an accredited Gauteng/regional testing lab or remotely via Pearson OnVUE.',
+      'One of the first logistical hurdles South African IT learners face after finishing their study notes is figuring out where to write CompTIA A+ V15 (220-1201 / 220-1202 — replacing the retired 220-1101 / 220-1102 V14), Network+ (N10-009), or Security+ (SY0-701) reliably—and how to avoid paying unnecessary foreign exchange bank markups. Every official CompTIA exam in South Africa is administered exclusively through Pearson VUE, either in person at an accredited Gauteng/regional testing lab or remotely via Pearson OnVUE.',
     keyTakeaways: [
       'Authorized Pearson VUE centers operate across Sandton, Midrand, Johannesburg CBD/Rosebank, Pretoria, Centurion, Cape Town, and Durban.',
       'South Africa qualifies for CompTIA Emerging Market regional voucher tiers—saving thousands of Rands compared to US/EU USD rates when booked locally.',
@@ -782,7 +782,7 @@ export const SEED_BLOGS: BlogPost[] = [
           headers: ['Certification Track', 'Exams Required', 'Est. Exam Tier (ZAR Ref.)', 'Recommended Prep Format'],
           rows: [
             {
-              label: 'CompTIA A+ (220-1201/1202 & 220-1101/1102)',
+              label: 'CompTIA A+ V15 (220-1201 & 220-1202)',
               col2: '2 Exams (Core 1 + Core 2)',
               col3: 'R4,500 – R5,400 per exam',
               col4: '5-Day Bootcamp + Guided Labs',
@@ -848,7 +848,7 @@ export const SEED_BLOGS: BlogPost[] = [
     faqs: [
       {
         q: 'Can I write CompTIA A+ Core 1 and Core 2 on different days in Gauteng?',
-        a: 'Yes. CompTIA A+ requires passing both 220-1101 and 220-1102, and you can book them weeks apart at any Pearson VUE center in Johannesburg, Sandton, Midrand, or Pretoria—or online via OnVUE.',
+        a: 'Yes. CompTIA A+ V15 requires passing both 220-1201 (Core 1) and 220-1202 (Core 2), and you can book them weeks apart at any Pearson VUE center in Johannesburg, Sandton, Midrand, or Pretoria—or online via OnVUE.',
       },
       {
         q: 'Is an expired green South African ID book accepted at Pearson VUE?',
@@ -874,13 +874,13 @@ export const SEED_BLOGS: BlogPost[] = [
     title: 'Microsoft Azure & Power BI Exam Fees in Dubai & UAE (AED 2026 Pricing)',
     excerpt:
       'Dubai & UAE 2026 Microsoft Azure and Power BI exam fee breakdown in AED: AED 605 Pearson VUE sitting fees for PL-300 & AZ-104, GST evening schedules, and UAE corporate PO billing.',
-    seoTitle: 'Power BI & Azure Pricing & Quotes (AED / $165) | Learnify',
+    seoTitle: 'Power BI & Azure Exam Cost Dubai & UAE 2026 (AED 605 Table)',
     seoDescription:
-      '2026 Power BI (PL-300) & Azure (AZ-104) fees: AED 605 / $165 exams + live Dubai, UAE & global bootcamp PO quotes. Check batches & request pricing now.',
+      'Official 2026 Microsoft exam fees in Dubai & UAE: Power BI (PL-300) AED 605, Azure (AZ-104) AED 605, Fundamentals AED 365. Pearson VUE centers, evening GST batches & POs.',
     seoKeywords:
       'Microsoft Azure Power BI certification cost Dubai UAE, Power BI certification cost Dubai, Power BI exam fee UAE AED, Power BI training Dubai cost, Microsoft Azure AZ-104 training Dubai price AED, Microsoft AI-102 Dubai UAE, Pearson VUE Dubai Knowledge Park',
     readTime: '8 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-17',
     citiesCovered: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Al Ain', 'Ajman', 'Ras Al Khaimah'],
     intro:
@@ -995,13 +995,13 @@ export const SEED_BLOGS: BlogPost[] = [
     title: 'CompTIA Security+, Network+ & A+ Exam Centers and Costs in Dubai, Abu Dhabi & Sharjah',
     excerpt:
       'CompTIA Security+ (SY0-701), A+, Network+, and PenTest+ exam centers in Dubai Knowledge Park, Abu Dhabi & Sharjah with UAE NESA/TDRA alignment and preparation advice.',
-    seoTitle: 'CompTIA Security+ & A+ Cost, Centers & Quotes | Learnify',
+    seoTitle: 'CompTIA Exam Cost & Centers in Dubai & UAE (2026) | Learnify',
     seoDescription:
-      '2026 CompTIA Security+ (SY0-701), A+ & Network+ exam pricing, Dubai/Abu Dhabi Pearson VUE centers & instant team voucher quotes. Request batch dates.',
+      '2026 CompTIA Security+ (SY0-701), A+ (220-1201/1202) & Network+ (N10-009) fees in AED, Dubai Knowledge Park & Abu Dhabi Pearson VUE centers, plus OnVUE rules.',
     seoKeywords:
       'CompTIA Security+ Dubai cost, CompTIA training UAE, CompTIA A+ Dubai Knowledge Park, CompTIA Network+ Abu Dhabi Sharjah, Pearson VUE CompTIA exam centers UAE, NESA cybersecurity training Dubai',
     readTime: '7 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-17',
     citiesCovered: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Al Ain', 'Ajman', 'Ras Al Khaimah', 'Fujairah'],
     intro:
@@ -1030,7 +1030,7 @@ export const SEED_BLOGS: BlogPost[] = [
             },
             {
               label: 'CompTIA A+',
-              col2: '220-1101 & 1102',
+              col2: '220-1201 & 220-1202 (V15)',
               col3: 'IT Support, Deskside & Field Engineer',
               col4: 'Weekday / Evening / Weekend',
             },
@@ -1758,13 +1758,13 @@ export const SEED_BLOGS: BlogPost[] = [
     featured: true,
     coverImage: '/images/powerbi_data_analytics_1788294280157.webp',
     title: 'Power BI Certification Pricing ($165), Azure & Cloud Quotes (2026 Global Guide)',
-    seoTitle: 'Power BI, Azure & Cloud Pricing & Quotes 2026 | Learnify',
+    seoTitle: 'Power BI ($165), Azure & CKA ($395) Exam Fees 2026 | Learnify',
     seoDescription:
-      'Compare 2026 Power BI ($165), Azure AZ-104, AWS ($150) & Kubernetes CKA ($395) pricing + instant 1-on-1 & 5+ seat PO quotes in USD, GBP, EUR & AED.',
+      'Complete 2026 fee table: Power BI PL-300 ($165), Azure AZ-104 ($165), AWS SAA-C03 ($150) & Kubernetes CKA ($395) in USD, GBP, EUR, AED & ZAR. Plus live team quotes.',
     seoKeywords:
       'power bi certification pricing, power bi certification cost, power bi certification quote, cloud architect course quote, azure certification quote, enterprise kubernetes cka course pricing, corporate it training quote 2026',
     readTime: '6 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-28',
     citiesCovered: [
       'Global Online',

@@ -65,3 +65,123 @@ body {
   backface-visibility: hidden;
 }
 
+/* ==========================================================================
+   Seasonal Christmas Offer Animations (auto-unused when offer is disabled)
+   ========================================================================== */
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(18px, 68px, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmas-balloon-sway {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes xmas-balloon-sway-alt {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0) rotate(-3.5deg);
+  }
+}
+
+@keyframes xmas-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  65%, 100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes xmas-ornament-swing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.xmas-twinkle {
+  animation: xmas-twinkle 2.2s ease-in-out infinite;
+}
+
+.xmas-snow {
+  animation: xmas-snow-fall linear infinite;
+  will-change: transform, opacity;
+}
+
+.xmas-balloon-a {
+  animation: xmas-balloon-sway 4.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.xmas-balloon-b {
+  animation: xmas-balloon-sway-alt 5.6s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.xmas-ornament {
+  animation: xmas-ornament-swing 3.8s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.xmas-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: xmas-shimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-twinkle,
+  .xmas-snow,
+  .xmas-balloon-a,
+  .xmas-balloon-b,
+  .xmas-ornament,
+  .xmas-shimmer::after {
+    animation: none !important;
+  }
+}
+
+
