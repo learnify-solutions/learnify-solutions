@@ -184,4 +184,41 @@ body {
   }
 }
 
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  body.printing-certificate * {
+    visibility: hidden !important;
+  }
+  body.printing-certificate #learnify-certificate-print-area,
+  body.printing-certificate #learnify-certificate-print-area * {
+    visibility: visible !important;
+  }
+  body.printing-certificate #learnify-certificate-print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  body.printing-certificate #learnify-certificate-print-area canvas {
+    width: 100vw !important;
+    height: auto !important;
+    max-height: 100vh !important;
+    object-fit: contain !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
+
+
 

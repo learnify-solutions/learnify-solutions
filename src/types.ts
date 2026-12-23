@@ -455,3 +455,26 @@ export interface TrainingFeedbackSubmission {
   createdAt: string;
 }
 
+export type CertificateTheme = 'classic' | 'navy_gold' | 'modern';
+
+export type SignatureStyle = 'great_vibes' | 'alex_brush' | 'pinyon' | 'sacramento' | 'caveat';
+
+export interface TrainingCertificateData {
+  certificateId: string;
+  candidateName: string;
+  candidateEmail?: string;
+  courseName: string;
+  achievementNote?: string;
+  completionDate: string; // YYYY-MM-DD
+  duration?: string;
+  deliveryMode: 'Live Online' | 'Classroom' | 'Onsite Corporate' | '1-on-1 Coaching';
+  organization?: string;
+  trainerName?: string;
+  signatoryName: string;
+  signatoryTitle: string;
+  signatoryStyle?: SignatureStyle;
+  theme: CertificateTheme;
+  issuedAt: string;
+}
+
+

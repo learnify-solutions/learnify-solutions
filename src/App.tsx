@@ -235,6 +235,11 @@ const TrainingFeedbackView = lazyRetry(() =>
     default: m.TrainingFeedbackView,
   }))
 );
+const TrainingCertificateView = lazyRetry(() =>
+  import('./components/TrainingCertificateView').then((m) => ({
+    default: m.TrainingCertificateView,
+  }))
+);
 const ContactView = lazyRetry(() =>
   import('./components/ContactView').then((m) => ({ default: m.ContactView }))
 );
@@ -405,6 +410,7 @@ export default function App() {
     | 'comptia_training'
     | 'microsoft_training'
     | 'training_feedback'
+    | 'training_certificate'
   >(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
@@ -467,6 +473,16 @@ export default function App() {
       }
       if (path === '/training-feedback' || path === '/training-feedback/' || path === '/feedback' || path === '/feedback/') {
         return 'training_feedback';
+      }
+      if (
+        path === '/training-certificate' ||
+        path === '/training-certificate/' ||
+        path === '/certificate-generator' ||
+        path === '/certificate-generator/' ||
+        path === '/certificate' ||
+        path === '/certificate/'
+      ) {
+        return 'training_certificate';
       }
       if (path === '/privacy' || hash === '#privacy') {
         return 'privacy';
@@ -1612,6 +1628,15 @@ export default function App() {
           ogUrl: 'https://www.learnify-solutions.com/training-feedback',
           noIndex: true,
         };
+      case 'training_certificate':
+        return {
+          title: 'Training Completion Certificate Generator | Learnify Solutions',
+          description:
+            'Private Learnify Solutions certificate studio to generate and download training completion certificates.',
+          canonicalUrl: 'https://www.learnify-solutions.com/training-certificate',
+          ogUrl: 'https://www.learnify-solutions.com/training-certificate',
+          noIndex: true,
+        };
       default:
         return {
           title: isCiscoAuthorized
@@ -1885,6 +1910,22 @@ export default function App() {
       } else if (pathname === '/contact' || hash === '#contact') {
         setActivePage('contact');
         setActiveNavId('nav-contact');
+      } else if (
+        pathname === '/training-feedback' ||
+        pathname === '/training-feedback/' ||
+        pathname === '/feedback' ||
+        pathname === '/feedback/'
+      ) {
+        setActivePage('training_feedback');
+      } else if (
+        pathname === '/training-certificate' ||
+        pathname === '/training-certificate/' ||
+        pathname === '/certificate-generator' ||
+        pathname === '/certificate-generator/' ||
+        pathname === '/certificate' ||
+        pathname === '/certificate/'
+      ) {
+        setActivePage('training_certificate');
       } else if (pathname === '/privacy' || hash === '#privacy') {
         setActivePage('privacy');
       } else if (pathname === '/' || pathname === '') {
@@ -2453,6 +2494,17 @@ export default function App() {
       <ErrorBoundary key="training_feedback">
         <Suspense fallback={<LoadingFallback />}>
           <TrainingFeedbackView />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Unlisted standalone Training Completion Certificate Generator (not linked anywhere on public site)
+  if (activePage === 'training_certificate') {
+    return (
+      <ErrorBoundary key="training_certificate">
+        <Suspense fallback={<LoadingFallback />}>
+          <TrainingCertificateView />
         </Suspense>
       </ErrorBoundary>
     );

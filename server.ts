@@ -1207,6 +1207,10 @@ Disallow: /admin-secure-portal
 Disallow: /admin-secure-portal/
 Disallow: /training-feedback
 Disallow: /training-feedback/
+Disallow: /training-certificate
+Disallow: /training-certificate/
+Disallow: /certificate-generator
+Disallow: /certificate
 
 User-agent: Googlebot
 Allow: /
@@ -1214,6 +1218,9 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /admin-secure-portal
 Disallow: /training-feedback
+Disallow: /training-certificate
+Disallow: /certificate-generator
+Disallow: /certificate
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -4484,6 +4491,18 @@ CREATE POLICY "Allow public insert training feedback" ON public.learnify_trainin
             .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="Training Feedback Form | Learnify Solutions" />`)
             .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="Confidential post-training student feedback survey for Learnify Solutions cohorts." />`)
             .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${SITE_BASE_URL}/training-feedback" />`);
+        } else if (
+          cleanPath === '/training-certificate' ||
+          cleanPath === '/certificate-generator' ||
+          cleanPath === '/certificate'
+        ) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+          html = stripHreflangBlock(stripHomeHeroPreloads(html))
+            .replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="noindex, nofollow, noarchive" />`)
+            .replace(/<title>.*?<\/title>/, `<title>Training Completion Certificate | Learnify Solutions</title>`)
+            .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="Training Completion Certificate | Learnify Solutions" />`)
+            .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="Private Learnify Solutions portal to generate and download training completion certificates." />`)
+            .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${SITE_BASE_URL}/training-certificate" />`);
         } else {
           res.status(404);
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
