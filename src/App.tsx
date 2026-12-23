@@ -230,6 +230,11 @@ const PrivacyPolicyView = lazyRetry(() =>
     default: m.PrivacyPolicyView,
   }))
 );
+const TrainingFeedbackView = lazyRetry(() =>
+  import('./components/TrainingFeedbackView').then((m) => ({
+    default: m.TrainingFeedbackView,
+  }))
+);
 const ContactView = lazyRetry(() =>
   import('./components/ContactView').then((m) => ({ default: m.ContactView }))
 );
@@ -399,6 +404,7 @@ export default function App() {
     | 'exam_prep_detail'
     | 'comptia_training'
     | 'microsoft_training'
+    | 'training_feedback'
   >(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
@@ -458,6 +464,9 @@ export default function App() {
       }
       if (path === '/contact' || hash === '#contact') {
         return 'contact';
+      }
+      if (path === '/training-feedback' || path === '/training-feedback/' || path === '/feedback' || path === '/feedback/') {
+        return 'training_feedback';
       }
       if (path === '/privacy' || hash === '#privacy') {
         return 'privacy';
@@ -1594,6 +1603,15 @@ export default function App() {
             ]
           }
         };
+      case 'training_feedback':
+        return {
+          title: 'Training Feedback Form | Learnify Solutions',
+          description:
+            'Confidential post-training student feedback survey for Learnify Solutions live certification cohorts.',
+          canonicalUrl: 'https://www.learnify-solutions.com/training-feedback',
+          ogUrl: 'https://www.learnify-solutions.com/training-feedback',
+          noIndex: true,
+        };
       default:
         return {
           title: isCiscoAuthorized
@@ -2428,6 +2446,17 @@ export default function App() {
     }
     navigateToRegionalPath(cleanHref);
   };
+
+  // Unlisted standalone Student Training Feedback Form (not linked anywhere on public site)
+  if (activePage === 'training_feedback') {
+    return (
+      <ErrorBoundary key="training_feedback">
+        <Suspense fallback={<LoadingFallback />}>
+          <TrainingFeedbackView />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
 
   return (
     <div id="top" className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-orange-200 selection:text-[#152e4d]">

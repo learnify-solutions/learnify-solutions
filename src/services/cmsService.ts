@@ -1,4 +1,4 @@
-import { CmsData, LeadSubmission, Course, BlogSummary, BlogPost } from '../types';
+import { CmsData, LeadSubmission, Course, BlogSummary, BlogPost, TrainingFeedbackSubmission } from '../types';
 import { initialCmsData } from '../data/defaultCmsData';
 import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
 
@@ -195,6 +195,41 @@ export async function submitLead(
   }
 
   return res.json();
+}
+
+export async function submitTrainingFeedback(
+  feedback: Omit<TrainingFeedbackSubmission, 'id' | 'createdAt'>
+): Promise<{ success: boolean; message: string; storedIn?: string }> {
+  const res = await fetch('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(feedback),
+  });
+
+  if (!res.ok) {
+    const errorJson = await res.json().catch(() => ({}));
+    throw new Error(errorJson.error || 'Failed to submit training feedback');
+  }
+
+  return res.json();
+}
+
+export async function fetchTrainingFeedback(): Promise<TrainingFeedbackSubmission[]> {
+  try {
+    const token = localStorage.getItem('learnify_admin_token');
+    if (!token) return [];
+    const res = await fetch('/api/feedback', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (!res.ok) throw new Error('Failed to fetch training feedback');
+    const json = await res.json();
+    return json.feedback || [];
+  } catch (err) {
+    console.error(err);
+    return [];
+  }
 }
 
 export async function fetchLeads(): Promise<LeadSubmission[]> {

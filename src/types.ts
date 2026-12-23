@@ -432,3 +432,26 @@ export interface Course {
   ciscoExamType?: 'core' | 'concentration';
   examCode?: string;
 }
+
+export interface TrainingFeedbackSubmission {
+  id: string;
+  studentName: string;
+  studentEmail: string;
+  company?: string;
+  courseName: string;
+  trainerName?: string;
+  batchDate?: string;
+  overallRating: number;
+  instructorKnowledge: number;
+  instructorClarity: number;
+  handsOnLabs: number;
+  courseMaterial: number;
+  paceAndTiming: 'Too Slow' | 'Just Right' | 'Too Fast';
+  npsScore: number;
+  confidenceGain: 'Very Confident' | 'Somewhat Confident' | 'Need More Practice';
+  whatWentWell?: string;
+  improvementSuggestions?: string;
+  testimonialConsent: boolean;
+  createdAt: string;
+}
+

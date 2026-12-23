@@ -16,6 +16,7 @@ interface SeoConfig {
   canonicalUrl?: string;
   hreflangAlternates?: HreflangAlternate[];
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
+  noIndex?: boolean;
 }
 
 export function useSEO({
@@ -29,6 +30,7 @@ export function useSEO({
   canonicalUrl,
   hreflangAlternates,
   jsonLd,
+  noIndex,
 }: SeoConfig) {
   useEffect(() => {
     // 1. Update Title
@@ -119,5 +121,18 @@ export function useSEO({
     } else if (dynamicJsonLdScript) {
       dynamicJsonLdScript.remove();
     }
-  }, [title, description, keywords, ogTitle, ogDescription, ogImage, ogUrl, canonicalUrl, hreflangAlternates, jsonLd]);
+    // 9. Robots Directive (supports unlisted/private routes)
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (!metaRobots) {
+      metaRobots = document.createElement('meta');
+      metaRobots.setAttribute('name', 'robots');
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.setAttribute(
+      'content',
+      noIndex
+        ? 'noindex, nofollow, noarchive'
+        : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    );
+  }, [title, description, keywords, ogTitle, ogDescription, ogImage, ogUrl, canonicalUrl, hreflangAlternates, jsonLd, noIndex]);
 }

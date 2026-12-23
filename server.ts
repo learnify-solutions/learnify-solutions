@@ -37,7 +37,7 @@ import {
 } from './src/data/examPrepData';
 import { buildCourseSeoMeta } from './src/utils/courseSeo';
 import { HOME_AEO_FAQS, HOME_COMPARISON_ROWS, CORPORATE_AEO_FAQS } from './src/data/homeAeoData';
-import { CmsData, LeadSubmission, Course, BlogPost } from './src/types';
+import { CmsData, LeadSubmission, Course, BlogPost, TrainingFeedbackSubmission } from './src/types';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://zqilnxxgmctpclfqjevx.supabase.co';
@@ -64,6 +64,7 @@ if (supabaseUrl && supabaseKey) {
 
 
 let currentCmsData: CmsData = JSON.parse(JSON.stringify(initialCmsData));
+let feedbackStore: TrainingFeedbackSubmission[] = [];
 let leadsStore: LeadSubmission[] = [
   {
     id: 'lead-1',
@@ -1204,12 +1205,15 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /admin-secure-portal
 Disallow: /admin-secure-portal/
+Disallow: /training-feedback
+Disallow: /training-feedback/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin-secure-portal
+Disallow: /training-feedback
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -2489,6 +2493,158 @@ ${HOME_AEO_FAQS.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
     });
   });
 
+  // =========================================================================
+  // TRAINING FEEDBACK API (unlisted student survey -> Supabase learnify_training_feedback)
+  // =========================================================================
+  app.get('/api/feedback', authenticateAdminToken, async (_req, res) => {
+    try {
+      if (supabase) {
+        const { data, error } = await supabase
+          .from('learnify_training_feedback')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          const mapped: TrainingFeedbackSubmission[] = data.map((row: any) => ({
+            id: String(row.id),
+            studentName: row.student_name || '',
+            studentEmail: row.student_email || '',
+            company: row.company || undefined,
+            courseName: row.course_name || '',
+            trainerName: row.trainer_name || undefined,
+            batchDate: row.batch_date || undefined,
+            overallRating: Number(row.overall_rating) || 0,
+            instructorKnowledge: Number(row.instructor_knowledge) || 0,
+            instructorClarity: Number(row.instructor_clarity) || 0,
+            handsOnLabs: Number(row.hands_on_labs) || 0,
+            courseMaterial: Number(row.course_material) || 0,
+            paceAndTiming: row.pace_and_timing || 'Just Right',
+            npsScore: Number(row.nps_score) || 0,
+            confidenceGain: row.confidence_gain || 'Very Confident',
+            whatWentWell: row.what_went_well || undefined,
+            improvementSuggestions: row.improvement_suggestions || undefined,
+            testimonialConsent: Boolean(row.testimonial_consent),
+            createdAt: row.created_at || new Date().toISOString(),
+          }));
+          return res.json({ success: true, count: mapped.length, feedback: mapped, source: 'supabase' });
+        }
+        console.warn('[Supabase] Feedback fetch notice:', error?.message);
+      }
+      return res.json({ success: true, count: feedbackStore.length, feedback: feedbackStore, source: 'in_memory' });
+    } catch (err: any) {
+      return res.json({ success: true, count: feedbackStore.length, feedback: feedbackStore, source: 'fallback' });
+    }
+  });
+
+  app.post('/api/feedback', async (req, res) => {
+    const body = req.body || {};
+    const studentName = String(body.studentName || '').trim().slice(0, 120);
+    const studentEmail = String(body.studentEmail || '').trim().slice(0, 160);
+    const company = String(body.company || '').trim().slice(0, 160);
+    const courseName = String(body.courseName || '').trim().slice(0, 200);
+    const trainerName = String(body.trainerName || '').trim().slice(0, 120);
+    const batchDate = String(body.batchDate || '').trim().slice(0, 100);
+    const whatWentWell = String(body.whatWentWell || '').trim().slice(0, 2000);
+    const improvementSuggestions = String(body.improvementSuggestions || '').trim().slice(0, 2000);
+    const testimonialConsent = Boolean(body.testimonialConsent);
+
+    const clamp = (val: unknown, min: number, max: number) => {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return min;
+      return Math.max(min, Math.min(max, Math.round(n)));
+    };
+
+    if (!studentName || !studentEmail || !courseName) {
+      return res.status(400).json({
+        success: false,
+        error: 'Name, email address, and course name are required.',
+      });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please enter a valid email address.',
+      });
+    }
+
+    const allowedPace = ['Too Slow', 'Just Right', 'Too Fast'] as const;
+    const paceAndTiming = allowedPace.includes(body.paceAndTiming)
+      ? body.paceAndTiming
+      : 'Just Right';
+
+    const allowedConfidence = ['Very Confident', 'Somewhat Confident', 'Need More Practice'] as const;
+    const confidenceGain = allowedConfidence.includes(body.confidenceGain)
+      ? body.confidenceGain
+      : 'Very Confident';
+
+    const feedbackId = crypto.randomUUID();
+    const record: TrainingFeedbackSubmission = {
+      id: feedbackId,
+      studentName,
+      studentEmail,
+      company: company || undefined,
+      courseName,
+      trainerName: trainerName || undefined,
+      batchDate: batchDate || undefined,
+      overallRating: clamp(body.overallRating, 1, 5),
+      instructorKnowledge: clamp(body.instructorKnowledge, 1, 5),
+      instructorClarity: clamp(body.instructorClarity, 1, 5),
+      handsOnLabs: clamp(body.handsOnLabs, 1, 5),
+      courseMaterial: clamp(body.courseMaterial, 1, 5),
+      paceAndTiming,
+      npsScore: clamp(body.npsScore, 0, 10),
+      confidenceGain,
+      whatWentWell: whatWentWell || undefined,
+      improvementSuggestions: improvementSuggestions || undefined,
+      testimonialConsent,
+      createdAt: new Date().toISOString(),
+    };
+
+    let storedIn = 'in_memory';
+    if (supabase) {
+      try {
+        const { error: dbErr } = await supabase.from('learnify_training_feedback').insert([
+          {
+            id: record.id,
+            student_name: record.studentName,
+            student_email: record.studentEmail,
+            company: record.company || null,
+            course_name: record.courseName,
+            trainer_name: record.trainerName || null,
+            batch_date: record.batchDate || null,
+            overall_rating: record.overallRating,
+            instructor_knowledge: record.instructorKnowledge,
+            instructor_clarity: record.instructorClarity,
+            hands_on_labs: record.handsOnLabs,
+            course_material: record.courseMaterial,
+            pace_and_timing: record.paceAndTiming,
+            nps_score: record.npsScore,
+            confidence_gain: record.confidenceGain,
+            what_went_well: record.whatWentWell || null,
+            improvement_suggestions: record.improvementSuggestions || null,
+            testimonial_consent: record.testimonialConsent,
+          },
+        ]);
+        if (dbErr) {
+          console.error('[Supabase] Training feedback insert error (ensure learnify_training_feedback table exists):', dbErr.message);
+        } else {
+          storedIn = 'supabase';
+          console.log(`[Supabase] Training feedback saved for ${record.studentEmail} (${record.courseName})`);
+        }
+      } catch (err: any) {
+        console.error('[Supabase] Training feedback exception:', err?.message || err);
+      }
+    }
+
+    feedbackStore.unshift(record);
+    return res.status(201).json({
+      success: true,
+      message: 'Thank you! Your training feedback has been recorded successfully.',
+      storedIn,
+      feedback: record,
+    });
+  });
+
   app.get('/api/supabase/status', (req, res) => {
     const sqlSchema = `-- Learnify Solutions Supabase SQL Migration
 -- Run this in your Supabase SQL Editor to enable persistent cloud tables
@@ -2533,16 +2689,40 @@ CREATE TABLE IF NOT EXISTS public.learnify_blogs (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS public.learnify_training_feedback (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_name TEXT NOT NULL,
+  student_email TEXT NOT NULL,
+  company TEXT,
+  course_name TEXT NOT NULL,
+  trainer_name TEXT,
+  batch_date TEXT,
+  overall_rating INTEGER NOT NULL CHECK (overall_rating BETWEEN 1 AND 5),
+  instructor_knowledge INTEGER NOT NULL CHECK (instructor_knowledge BETWEEN 1 AND 5),
+  instructor_clarity INTEGER NOT NULL CHECK (instructor_clarity BETWEEN 1 AND 5),
+  hands_on_labs INTEGER NOT NULL CHECK (hands_on_labs BETWEEN 1 AND 5),
+  course_material INTEGER NOT NULL CHECK (course_material BETWEEN 1 AND 5),
+  pace_and_timing TEXT NOT NULL DEFAULT 'Just Right',
+  nps_score INTEGER NOT NULL CHECK (nps_score BETWEEN 0 AND 10),
+  confidence_gain TEXT DEFAULT 'Very Confident',
+  what_went_well TEXT,
+  improvement_suggestions TEXT,
+  testimonial_consent BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
 -- Enable Row Level Security (RLS) & Allow public read access
 ALTER TABLE public.learnify_cms ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.learnify_leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.learnify_courses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.learnify_blogs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.learnify_training_feedback ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Allow public read CMS" ON public.learnify_cms FOR SELECT USING (true);
 CREATE POLICY "Allow public read courses" ON public.learnify_courses FOR SELECT USING (true);
 CREATE POLICY "Allow public read blogs" ON public.learnify_blogs FOR SELECT USING (true);
 CREATE POLICY "Allow public insert leads" ON public.learnify_leads FOR INSERT WITH CHECK (true);
+CREATE POLICY "Allow public insert training feedback" ON public.learnify_training_feedback FOR INSERT WITH CHECK (true);
 `;
 
     res.json({
@@ -4296,6 +4476,14 @@ CREATE POLICY "Allow public insert leads" ON public.learnify_leads FOR INSERT WI
               `    <script type="application/ld+json">${safeJsonForScript(homeSchemaObj)}</script>\n    <script>window.__INITIAL_BLOG_SUMMARIES__=${safeJsonForScript(blogSummariesPayload)};window.__INITIAL_CMS__=${safeJsonForScript(publicCmsForSsr)};</script>\n  </head>`
             )
             .replace(/<div id="root"><\/div>/, `<div id="root">${ssrFallbackHtml}</div>`);
+        } else if (cleanPath === '/training-feedback' || cleanPath === '/feedback') {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+          html = stripHreflangBlock(stripHomeHeroPreloads(html))
+            .replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="noindex, nofollow, noarchive" />`)
+            .replace(/<title>.*?<\/title>/, `<title>Training Feedback Form | Learnify Solutions</title>`)
+            .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="Training Feedback Form | Learnify Solutions" />`)
+            .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="Confidential post-training student feedback survey for Learnify Solutions cohorts." />`)
+            .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${SITE_BASE_URL}/training-feedback" />`);
         } else {
           res.status(404);
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
