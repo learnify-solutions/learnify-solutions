@@ -6,6 +6,7 @@ import { DELIVERY_FORMAT_OPTIONS, isEnterpriseDeliveryFormat } from '../data/del
 import { submitLead } from '../services/cmsService';
 import { trackEvent, trackLeadSubmission } from '../utils/analytics';
 import { BlogEditorialCover } from './BlogEditorialCover';
+import { SEASONAL_OFFER, isSeasonalOfferActive } from '../config/seasonalOffer';
 import {
   ArrowRight,
   CheckCircle2,
@@ -526,20 +527,25 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
           )}
 
           {/* CTA Banner */}
-          <section className="bg-[#152e4d] text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-1.5">
-              <h2 className="text-xl font-bold">
+          <section className="bg-[#152e4d] text-white rounded-2xl p-6 sm:p-8 flex flex-col gap-5 overflow-hidden border border-white/10 shadow-sm">
+            <div className="space-y-2 max-w-2xl">
+              {isSeasonalOfferActive() && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                  {SEASONAL_OFFER.badge}: {SEASONAL_OFFER.discountHighlight} · Code {SEASONAL_OFFER.promoCode}
+                </span>
+              )}
+              <h2 className="text-xl sm:text-2xl font-bold leading-snug">
                 Plan Your{' '}
                 {targetHub
                   ? `${REGION_CONFIGS[targetHub].shortName} (${REGION_CONFIGS[targetHub].currency} / ${REGION_CONFIGS[targetHub].timezone.split(' ')[0]})`
                   : 'Global Enterprise'}{' '}
                 Certification
               </h2>
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 Speak with a senior advisor for live batch timings, hands-on lab prep, exam vouchers, and corporate quotes.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full">
               {relatedPrepTools[0] && (
                 <a
                   href={`/exam-prep/${relatedPrepTools[0].slug}`}
@@ -547,7 +553,7 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
                     e.preventDefault();
                     onNavigateLink(`/exam-prep/${relatedPrepTools[0].slug}`);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors min-h-[44px]"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm text-center transition-colors min-h-[46px] flex-auto whitespace-nowrap"
                 >
                   <span>Free {relatedPrepTools[0].examCode} Practice Test</span>
                 </a>
@@ -555,19 +561,19 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAdvisorModal('advisor', post.title)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#ea6d24] hover:bg-[#d55e1b] text-white font-semibold text-sm transition-colors cursor-pointer min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#ea6d24] hover:bg-[#d55e1b] text-white font-semibold text-sm transition-colors cursor-pointer min-h-[46px] flex-auto whitespace-nowrap"
               >
                 <span>Talk to Advisor</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleWhatsAppClick('blog_bottom_cta')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors min-h-[46px] flex-auto whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Advisor</span>
               </a>
             </div>

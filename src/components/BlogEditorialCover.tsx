@@ -578,7 +578,7 @@ export const BlogEditorialCover: React.FC<BlogEditorialCoverProps> = ({
 
         <div className="relative flex items-center justify-between gap-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#f7944d] truncate">
-            {spec.trackEyebrow}
+            {spec.trackEyebrow.replace(/\s*[·|-]\s*Learnify(?:\s+Solutions)?$/i, '')}
           </span>
           <div className="w-7 h-7 shrink-0 opacity-90">
             <CoverSchematicMotif motif={spec.motif} uid={`c-${slug}`} />

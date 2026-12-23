@@ -191,13 +191,13 @@ export const COMPARISON_BLOGS_PHASE2: BlogPost[] = [
     title: 'CompTIA Network+ (N10-009) vs Cisco CCNA (200-301): Which Networking Exam Should You Pass in 2026?',
     excerpt:
       'Compare CompTIA Network+ (N10-009) and Cisco CCNA (200-301) across CLI lab difficulty, cloud networking relevance, study hours, and enterprise hiring demand.',
-    seoTitle: 'CompTIA Network+ N10-009 vs Cisco CCNA 200-301 | Learnify',
+    seoTitle: 'Network+ (N10-009) vs CCNA (200-301) 2026: Fees & Which First?',
     seoDescription:
-      'Compare CompTIA Network+ (N10-009) vs Cisco CCNA (200-301) by CLI depth, routing, study time & NOC vs Cloud roles. Try free subnetting & mock tools.',
+      'CompTIA Network+ (N10-009) vs Cisco CCNA (200-301): compare CLI depth, exam fees, salaries, study time & cloud vs NOC hiring demand + free practice tests.',
     seoKeywords:
       'Network+ vs CCNA 2026, CompTIA N10-009 vs Cisco 200-301, best networking certification, Learnify Solutions',
     readTime: '9 min read',
-    updatedDate: 'November 2026',
+    updatedDate: 'December 2026',
     publishedIso: '2026-11-23',
     citiesCovered: ['London', 'Dubai', 'Johannesburg', 'Frankfurt', 'New York'],
     intro:
