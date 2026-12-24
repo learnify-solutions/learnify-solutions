@@ -99,6 +99,18 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
     [post?.slug, post?.topicTrack, post?.category, post?.title]
   );
 
+  const targetHub: RegionCode | null =
+    post && post.region !== 'global' && post.region in REGION_CONFIGS
+      ? (post.region as RegionCode)
+      : null;
+
+  const whatsappHref = useMemo(() => {
+    const currencyPrefix = targetHub ? `${REGION_CONFIGS[targetHub].currency} ` : '';
+    const title = post?.title || 'your IT certification course';
+    const msg = `Hi Learnify Solutions, I was reading "${title}" and would like upcoming ${quickFormat} schedule & ${currencyPrefix}pricing.`;
+    return `https://wa.me/918810255422?text=${encodeURIComponent(msg)}`;
+  }, [post?.title, targetHub, quickFormat]);
+
   const toggleFaq = (idx: number) => {
     setOpenFaqIndices((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
@@ -173,17 +185,6 @@ export const BlogDetailView: React.FC<BlogDetailViewProps> = ({
       </div>
     );
   }
-
-  const targetHub: RegionCode | null =
-    post.region !== 'global' && post.region in REGION_CONFIGS
-      ? (post.region as RegionCode)
-      : null;
-
-  const whatsappHref = useMemo(() => {
-    const currencyPrefix = targetHub ? `${REGION_CONFIGS[targetHub].currency} ` : '';
-    const msg = `Hi Learnify Solutions, I was reading "${post.title}" and would like upcoming ${quickFormat} schedule & ${currencyPrefix}pricing.`;
-    return `https://wa.me/918810255422?text=${encodeURIComponent(msg)}`;
-  }, [post.title, targetHub, quickFormat]);
 
   const handleWhatsAppClick = (placement: string) => {
     trackEvent('whatsapp_click', {
