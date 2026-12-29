@@ -1211,6 +1211,10 @@ Disallow: /training-certificate
 Disallow: /training-certificate/
 Disallow: /certificate-generator
 Disallow: /certificate
+Disallow: /quotation-generator
+Disallow: /quotation-generator/
+Disallow: /quotation
+Disallow: /quote-generator
 
 User-agent: Googlebot
 Allow: /
@@ -1221,6 +1225,9 @@ Disallow: /training-feedback
 Disallow: /training-certificate
 Disallow: /certificate-generator
 Disallow: /certificate
+Disallow: /quotation-generator
+Disallow: /quotation
+Disallow: /quote-generator
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -4503,6 +4510,18 @@ CREATE POLICY "Allow public insert training feedback" ON public.learnify_trainin
             .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="Training Completion Certificate | Learnify Solutions" />`)
             .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="Private Learnify Solutions portal to generate and download training completion certificates." />`)
             .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${SITE_BASE_URL}/training-certificate" />`);
+        } else if (
+          cleanPath === '/quotation-generator' ||
+          cleanPath === '/quotation' ||
+          cleanPath === '/quote-generator'
+        ) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+          html = stripHreflangBlock(stripHomeHeroPreloads(html))
+            .replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="noindex, nofollow, noarchive" />`)
+            .replace(/<title>.*?<\/title>/, `<title>Corporate Quotation Generator | Learnify Solutions Pvt. Ltd.</title>`)
+            .replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="Corporate Quotation Generator | Learnify Solutions Pvt. Ltd." />`)
+            .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="Private Learnify Solutions quotation studio to generate dynamic PDF and Word corporate quotations." />`)
+            .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${SITE_BASE_URL}/quotation-generator" />`);
         } else {
           res.status(404);
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');

@@ -477,4 +477,88 @@ export interface TrainingCertificateData {
   issuedAt: string;
 }
 
+export type QuotationCurrency = 'USD' | 'INR' | 'AED' | 'GBP' | 'EUR' | 'ZAR' | 'SAR' | 'SGD';
+
+export interface QuotationLineItem {
+  id: string;
+  item: string;
+  description: string;
+  qty: number;
+  unitPrice: number;
+}
+
+export interface QuotationCustomSection {
+  id: string;
+  heading: string;
+  content: string;
+}
+
+export interface QuotationData {
+  // Company Letterhead
+  companyName: string;
+  companyCin: string;
+  companyAddressLine1: string;
+  companyAddressLine2: string;
+  companyEmail: string;
+  companyWebsite: string;
+  footerText: string;
+
+  // Document Meta
+  documentTitle: string;
+  quotationNo: string;
+  quotationDate: string; // YYYY-MM-DD
+  validity: string;
+
+  // Client Block
+  preparedForLabel: string;
+  clientCompany: string;
+  clientAttn: string;
+  clientAddress: string;
+  subject: string;
+  greeting: string;
+  introText: string;
+
+  // Pricing & Table
+  currency: QuotationCurrency;
+  items: QuotationLineItem[];
+  showDiscount: boolean;
+  discountLabel: string;
+  discountType: 'percent' | 'fixed';
+  discountValue: number;
+  showTax: boolean;
+  taxLabel: string;
+  taxPercent: number;
+  totalLabel: string;
+  showAmountInWords: boolean;
+
+  // Standard Narrative Sections
+  showTrainingSchedule: boolean;
+  trainingScheduleHeading: string;
+  trainingScheduleBody: string;
+
+  showPaymentTerms: boolean;
+  paymentTermsHeading: string;
+  paymentTermsBody: string;
+
+  showBankDetails: boolean;
+  bankDetailsHeading: string;
+  bankDetailsBody: string;
+
+  showNotes: boolean;
+  notesHeading: string;
+  notesBody: string;
+
+  // Extra Dynamic Sections
+  customSections: QuotationCustomSection[];
+
+  // Closing & Sign-Off
+  closingText: string;
+  signOffGreeting: string;
+  signOffName: string;
+  signOffTitle: string;
+
+  updatedAt: string;
+}
+
+
 

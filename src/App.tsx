@@ -240,6 +240,11 @@ const TrainingCertificateView = lazyRetry(() =>
     default: m.TrainingCertificateView,
   }))
 );
+const QuotationGeneratorView = lazyRetry(() =>
+  import('./components/QuotationGeneratorView').then((m) => ({
+    default: m.QuotationGeneratorView,
+  }))
+);
 const ContactView = lazyRetry(() =>
   import('./components/ContactView').then((m) => ({ default: m.ContactView }))
 );
@@ -411,6 +416,7 @@ export default function App() {
     | 'microsoft_training'
     | 'training_feedback'
     | 'training_certificate'
+    | 'quotation_generator'
   >(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
@@ -483,6 +489,16 @@ export default function App() {
         path === '/certificate/'
       ) {
         return 'training_certificate';
+      }
+      if (
+        path === '/quotation-generator' ||
+        path === '/quotation-generator/' ||
+        path === '/quotation' ||
+        path === '/quotation/' ||
+        path === '/quote-generator' ||
+        path === '/quote-generator/'
+      ) {
+        return 'quotation_generator';
       }
       if (path === '/privacy' || hash === '#privacy') {
         return 'privacy';
@@ -1637,6 +1653,15 @@ export default function App() {
           ogUrl: 'https://www.learnify-solutions.com/training-certificate',
           noIndex: true,
         };
+      case 'quotation_generator':
+        return {
+          title: 'Corporate Quotation Generator | Learnify Solutions Pvt. Ltd.',
+          description:
+            'Private Learnify Solutions quotation studio to generate and export dynamic PDF and Word corporate quotations.',
+          canonicalUrl: 'https://www.learnify-solutions.com/quotation-generator',
+          ogUrl: 'https://www.learnify-solutions.com/quotation-generator',
+          noIndex: true,
+        };
       default:
         return {
           title: isCiscoAuthorized
@@ -1926,6 +1951,15 @@ export default function App() {
         pathname === '/certificate/'
       ) {
         setActivePage('training_certificate');
+      } else if (
+        pathname === '/quotation-generator' ||
+        pathname === '/quotation-generator/' ||
+        pathname === '/quotation' ||
+        pathname === '/quotation/' ||
+        pathname === '/quote-generator' ||
+        pathname === '/quote-generator/'
+      ) {
+        setActivePage('quotation_generator');
       } else if (pathname === '/privacy' || hash === '#privacy') {
         setActivePage('privacy');
       } else if (pathname === '/' || pathname === '') {
@@ -2505,6 +2539,17 @@ export default function App() {
       <ErrorBoundary key="training_certificate">
         <Suspense fallback={<LoadingFallback />}>
           <TrainingCertificateView />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // Unlisted standalone Dynamic Corporate Quotation Generator (PDF & Word .docx export)
+  if (activePage === 'quotation_generator') {
+    return (
+      <ErrorBoundary key="quotation_generator">
+        <Suspense fallback={<LoadingFallback />}>
+          <QuotationGeneratorView />
         </Suspense>
       </ErrorBoundary>
     );
